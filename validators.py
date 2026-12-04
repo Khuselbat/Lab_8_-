@@ -27,7 +27,7 @@ def parse_id(raw):
     if raw is None or not str(raw).isascii() or not str(raw).isdigit():
         raise ValidationError("Буруу ID.")
     value = int(raw)
-    if value <= 0 or value > 2**31 - 1:
+    if value < 0 or value > 2**31 - 1:
         raise ValidationError("Буруу ID.")
     return value
 
