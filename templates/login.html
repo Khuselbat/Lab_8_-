@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Нэвтрэх{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Нэвтрэх</h2>
+  <form method="post" action="{{ url_for('login') }}" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="email">Имэйл</label>
+    <input type="email" id="email" name="email" autocomplete="username" maxlength="320">
+    <label for="password">Нууц үг</label>
+    <input type="password" id="password" name="password" autocomplete="current-password" maxlength="128">
+    <button type="submit">Нэвтрэх</button>
+  </form>
+</div>
+{% endblock %}

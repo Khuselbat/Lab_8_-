@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Ирсэн хүсэлт{% endblock %}
+{% block content %}
+<h2>Миний сэдвүүдэд ирсэн хүсэлт</h2>
+{% if not rows %}
+  <p>Одоогоор хүсэлт ирээгүй байна.</p>
+{% else %}
+<table>
+  <thead><tr><th>Оюутан</th><th>Сэдэв</th><th>Төлөв</th><th>Шийдвэр</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td>{{ r.student_name }}</td>
+      <td>{{ r.title }}</td>
+      <td><span class="tag {{ r.status }}">{{ {'pending': 'Хүлээгдэж буй', 'approved': 'Зөвшөөрсөн', 'rejected': 'Татгалзсан'}[r.status] }}</span></td>
+      <td>
+        {% if r.status == 'pending' %}
+        <form method="post" action="{{ url_for('decide', selection_id=r.selection_id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="text" name="reason" maxlength="300" placeholder="Татгалзах шалтгаан">
+          <button type="submit" name="action" value="approve">Зөвшөөрөх</button>
+          <button class="danger" type="submit" name="action" value="reject">Татгалзах</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

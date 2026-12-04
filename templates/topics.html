@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Сэдвийн жагсаалт{% endblock %}
+{% block content %}
+<h2>Дипломын сэдвийн жагсаалт</h2>
+{% if active %}
+  <div class="msg ok">Таны идэвхтэй хүсэлт: «{{ active.title }}» —
+    <span class="tag {{ active.status }}">{{ {'pending': 'Хүлээгдэж буй', 'approved': 'Баталгаажсан'}[active.status] }}</span>.
+    Өөр сэдэв сонгохын тулд эхлээд хүсэлтээ цуцална уу.</div>
+{% endif %}
+<table>
+  <thead><tr><th>Сэдэв</th><th>Чиглэл</th><th>Удирдагч</th><th>Төлөв</th><th></th></tr></thead>
+  <tbody>
+  {% for t in topics %}
+    <tr>
+      <td>{{ t.title }}</td>
+      <td>{{ t.direction }}</td>
+      <td>{{ t.teacher_name }}</td>
+      <td><span class="tag {{ t.status }}">{{ t.status }}</span> ({{ t.taken }}/{{ t.capacity }})</td>
+      <td>
+        <form method="post" action="{{ url_for('select_topic', topic_id=t.topic_id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit" {% if t.status != 'Сул' or active %}disabled{% endif %}>Сонгох</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

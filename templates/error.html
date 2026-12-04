@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Алдаа {{ code }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ code }}</h2>
+  <p>{{ text }}</p>
+  <a href="{{ url_for('index') }}">Нүүр хуудас руу буцах</a>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Дипломын сэдэв сонголт{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f5f6f8; color: #1d2330; }
+    header { background: #1f3a5f; color: #fff; padding: 12px 20px; display: flex;
+             justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    header form { margin: 0; display: inline; }
+    main { max-width: 900px; margin: 20px auto; padding: 0 16px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e3e6ea; }
+    th { background: #eef1f5; }
+    .tag { padding: 2px 8px; border-radius: 10px; font-size: 13px; }
+    .Сул, .approved { background: #d9f2e0; } .Дүүрсэн, .rejected { background: #f7d9d9; }
+    .pending { background: #fff1c9; } .cancelled { background: #e5e7eb; }
+    .msg { padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; }
+    .msg.ok { background: #d9f2e0; } .msg.error { background: #f7d9d9; }
+    button { padding: 6px 12px; border: 0; border-radius: 5px; background: #1f3a5f;
+             color: #fff; cursor: pointer; }
+    button.danger { background: #a33; } button:disabled { background: #9aa; cursor: not-allowed; }
+    input[type=text], input[type=email], input[type=password] { padding: 8px; width: 100%;
+             box-sizing: border-box; margin: 4px 0 12px; }
+    .card { background: #fff; padding: 20px; border-radius: 8px; max-width: 380px; margin: 40px auto; }
+    @media (max-width: 600px) { th:nth-child(2), td:nth-child(2) { display: none; } }
+  </style>
+</head>
+<body>
+<header>
+  <strong>Дипломын сэдэв сонголт</strong>
+  <nav>
+    {% if current_user %}
+      {{ current_user.name }} ·
+      {% if current_user.role == 'student' %}
+        <a style="color:#fff" href="{{ url_for('topics') }}">Сэдвүүд</a> ·
+        <a style="color:#fff" href="{{ url_for('my_selection') }}">Миний сонголт</a>
+      {% else %}
+        <a style="color:#fff" href="{{ url_for('requests_page') }}">Ирсэн хүсэлт</a>
+      {% endif %}
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit">Гарах</button>
+      </form>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in messages %}<div class="msg {{ cat }}" role="alert">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

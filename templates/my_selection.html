@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Миний сонголт{% endblock %}
+{% block content %}
+<h2>Миний сонголт</h2>
+{% if not history %}
+  <p>Сонголт байхгүй байна. <a href="{{ url_for('topics') }}">Сэдвийн жагсаалт руу очих</a></p>
+{% else %}
+<table>
+  <thead><tr><th>Сэдэв</th><th>Төлөв</th><th>Тайлбар</th><th></th></tr></thead>
+  <tbody>
+  {% for h in history %}
+    <tr>
+      <td>{{ h.title }}</td>
+      <td><span class="tag {{ h.status }}">{{ {'pending': 'Хүлээгдэж буй', 'approved': 'Баталгаажсан', 'rejected': 'Татгалзсан', 'cancelled': 'Цуцалсан'}[h.status] }}</span></td>
+      <td>{{ h.reject_reason or '' }}</td>
+      <td>
+        {% if h.status == 'pending' %}
+        <form method="post" action="{{ url_for('cancel', selection_id=h.selection_id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="danger" type="submit">Цуцлах</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}
